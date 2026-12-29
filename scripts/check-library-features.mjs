@@ -6,8 +6,17 @@ const require = createRequire(import.meta.url);
 const root = resolve(dirname(require.resolve('kmaterialize')), '../..');
 const types = readFileSync(resolve(root, 'dist/js/materialize.d.ts'), 'utf8');
 // Require every library component presented in the documentation.
-const required = ['ScreenplayEditor', 'ScriptEditor', 'Storyboard', 'RangeInterval', 'RangeIntervalOptions', 'CodeCard', 'PasswordInput', 'TinyNavbar', 'NavbarAutoHide', 'Gantt', 'Editor', 'CrazyLoading', 'CrazyButton', 'Kmcomponent', 'OrgChart', 'initMaterialButtons', 'initListChecklist', 'enableCardHandles', 'RichTextarea', 'OtpInput', 'MaskitoInput', 'initNavbarScroll'];
+const required = ['FloatingPopupOptions', 'PopupBounds', 'ImageViewer', 'ImageViewerItem', 'ImageViewerContext', 'ImageViewerOptions', 'TomSelectField', 'ScreenplayEditor', 'ScriptEditor', 'Storyboard', 'RangeInterval', 'RangeIntervalOptions', 'CodeCard', 'PasswordInput', 'TinyNavbar', 'NavbarAutoHide', 'Gantt', 'Editor', 'CrazyLoading', 'CrazyButton', 'Kmcomponent', 'OrgChart', 'initMaterialButtons', 'initListChecklist', 'enableCardHandles', 'RichTextarea', 'OtpInput', 'MaskitoInput', 'initNavbarScroll'];
 const missing = required.filter(name => !new RegExp(`\\b${name}\\b`).test(types));
+// Verify new methods before presenting examples from a newer release
+for (const method of ['floating', 'gallery']) {
+  // Check declarations without executing the browser bundle
+  if (!types.includes('static ' + method + '(')) {
+    // Identify the missing entry point
+    missing.push(method);
+  }
+}
+
 // Require the reusable search API before publishing its documentation.
 for (const name of ['SearchInput', 'SearchInputOptions']) {
   // Report missing search exports from an older installed release.
@@ -26,7 +35,7 @@ if (!css.includes('.search-input-status')) {
   missing.push('.search-input-status');
 }
 // Verify reusable component styling ships with the installed library.
-for (const selector of ['.screenplay-editor', '.script-editor', '.storyboard', '.range-interval', '.range-control', '.range-control-readout', '.range-outside', '.code-card', '.footer-layout', '.footer-fixed', '.timeline', '.timeline-event', '.timeline-content', '.timeline-badge', '.timeline-left', '.navbar-tiny', '.navbar-hide-on-scroll', '.editor-workspace', '.switch-with-icon', '.tabs-fill', '.radio-group-horizontal', '.m3-rail', '.navbar-scroll', '.navbar-search-toolbar', '.rich-textarea', '.otp-input-slot']) {
+for (const selector of ['.popup-floating', '.image-viewer-gallery', '.chip-sm', '.list-expandable', '.progress-ring', '.toolbar-compact', 'data-select-compact', '.image-viewer-toolbar', '.image-viewer-frame', '.screenplay-editor', '.script-editor', '.storyboard', '.range-interval', '.range-control', '.range-control-readout', '.range-outside', '.code-card', '.footer-layout', '.footer-fixed', '.timeline', '.timeline-event', '.timeline-content', '.timeline-badge', '.timeline-left', '.navbar-tiny', '.navbar-hide-on-scroll', '.editor-workspace', '.switch-with-icon', '.tabs-fill', '.radio-group-horizontal', '.m3-rail', '.navbar-scroll', '.navbar-search-toolbar', '.rich-textarea', '.otp-input-slot']) {
   if (!css.includes(selector)) missing.push(selector);
 }
 for (const file of ['dist/js/tippy.mjs', 'dist/js/tippy.d.ts', 'sass/enhancement/spreadsheet.scss']) {

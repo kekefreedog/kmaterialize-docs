@@ -21,3 +21,27 @@ if (controls) {
   update(100);
   if (import.meta.hot) import.meta.hot.dispose(() => controls.removeEventListener('buttonaction', onAction));
 }
+
+// Use the same image for every zoom level
+const preview = document.querySelector<HTMLImageElement>('#native-zoom-preview');
+
+// Change the photo without resetting the scale
+for (const photo of document.querySelectorAll<HTMLButtonElement>('#compact [data-src]')) {
+  // Respond to keyboard and pointer selection
+  photo.addEventListener('click', () => {
+    // Update the description with the current photo
+    preview.alt = photo.dataset.alt;
+
+    // Display the selected photo
+    preview.src = photo.dataset.src;
+  });
+}
+
+// Let the toolbar handle bounds and reset
+document.querySelector('#native-zoom').addEventListener('zoomchange', (event: CustomEvent<{ value: number }>) => {
+  // Scale the photo within its fixed frame
+  preview.style.transform = 'scale(' + event.detail.value / 100 + ')';
+
+  // Announce the applied zoom level
+  document.querySelector('#native-zoom-level').textContent = 'Scale ' + event.detail.value + '%';
+});

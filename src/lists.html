@@ -90,7 +90,68 @@
       &lt;span class="list-supporting"&gt;Location and lighting inspiration&lt;/span&gt;
     &lt;/span&gt;
   &lt;/li&gt;
-&lt;/ul&gt;</code></pre></div></section><section id="navigation" class="section scrollspy"><h3>Interactive rows and dividers</h3><p>Use a full-row link for navigation. Avoid placing another button or link inside that link. A decorative inset divider can separate groups. Add <code>list-flush</code> and remove parent padding so the hover background fills the entire surface.</p><div class="list-demo"><ul class="list list-flush" aria-label="Related components">
+&lt;/ul&gt;</code></pre></div></section><section id="expandable" class="section scrollspy">
+              <h3>Compact expandable rows</h3>
+              <p>Open each row with its summary or follow the headline link independently. Tab to a summary and press Enter or Space to toggle it.</p>
+              <ul class="list list-compact">
+                <li>
+                  <details class="list-expandable">
+                    <summary class="list-item list-interactive">
+                      <img class="list-thumbnail" src="images/sample-1.jpg" alt="">
+                      <span class="list-content">
+                        <a class="list-headline" href="media.html#image-viewer">Alpine lake</a>
+                        <span class="list-supporting">Photo 1 from the landscape collection</span>
+                      </span>
+                      <span class="list-trailing"><span class="chip chip-sm filled">Reviewed</span></span>
+                    </summary>
+                    <div class="list-details">Keep the reflection visible in the final crop.</div>
+                  </details>
+                </li>
+                <li>
+                  <details class="list-expandable">
+                    <summary class="list-item list-interactive">
+                      <img class="list-thumbnail" src="images/parallax1.jpg" alt="">
+                      <span class="list-content">
+                        <a class="list-headline" href="media.html#navigation">Canal houses</a>
+                        <span class="list-supporting">Photo 2 from the travel collection</span>
+                      </span>
+                      <span class="list-trailing"><a href="images/parallax1.jpg" download class="btn btn-icon btn-expressive btn-xs text" aria-label="Download canal photo"><i class="material-icons">download</i></a></span>
+                    </summary>
+                    <div class="list-details">Choose a wider crop to include the first boat.</div>
+                  </details>
+                </li>
+              </ul>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;ul class="list list-compact"&gt;
+  &lt;li&gt;
+    &lt;details class="list-expandable"&gt;
+      &lt;summary class="list-item list-interactive"&gt;
+        &lt;img class="list-thumbnail" src="images/sample-1.jpg" alt=""&gt;
+        &lt;span class="list-content"&gt;
+          &lt;a class="list-headline" href="media.html#image-viewer"&gt;Alpine lake&lt;/a&gt;
+          &lt;span class="list-supporting"&gt;Photo 1 from the landscape collection&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="list-trailing"&gt;&lt;span class="chip chip-sm filled"&gt;Reviewed&lt;/span&gt;&lt;/span&gt;
+      &lt;/summary&gt;
+      &lt;div class="list-details"&gt;Keep the reflection visible in the final crop.&lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;details class="list-expandable"&gt;
+      &lt;summary class="list-item list-interactive"&gt;
+        &lt;img class="list-thumbnail" src="images/parallax1.jpg" alt=""&gt;
+        &lt;span class="list-content"&gt;
+          &lt;a class="list-headline" href="media.html#navigation"&gt;Canal houses&lt;/a&gt;
+          &lt;span class="list-supporting"&gt;Photo 2 from the travel collection&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="list-trailing"&gt;&lt;a href="images/parallax1.jpg" download class="btn btn-icon btn-expressive btn-xs text" aria-label="Download canal photo"&gt;&lt;i class="material-icons"&gt;download&lt;/i&gt;&lt;/a&gt;&lt;/span&gt;
+      &lt;/summary&gt;
+      &lt;div class="list-details"&gt;Choose a wider crop to include the first boat.&lt;/div&gt;
+    &lt;/details&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+              <p>Use the native <code>open</code> attribute for an expanded row. <code>list-compact</code> truncates long labels. Change <code>--list-thumbnail-width</code> and <code>--list-thumbnail-ratio</code> for other image sizes.</p>
+            </section>
+            <section id="navigation" class="section scrollspy"><h3>Interactive rows and dividers</h3><p>Use a full-row link for navigation. Avoid placing another button or link inside that link. A decorative inset divider can separate groups. Add <code>list-flush</code> and remove parent padding so the hover background fills the entire surface.</p><div class="list-demo"><ul class="list list-flush" aria-label="Related components">
   <li><a class="list-item list-interactive" href="buttons.html">
     <span class="list-leading"><i class="material-icons" aria-hidden="true">smart_button</i></span>
     <span class="list-content"><span class="list-headline">Buttons</span></span>
@@ -620,4 +681,4 @@ export function initListChecklist(root: HTMLElement): () =&gt; void {
   });
   updateProgress();
   return () =&gt; events.abort();
-}</code></pre></div></details></section></div><div class="hide-on-small-only m3"><div class="toc-wrapper"><ul class="section table-of-contents"><li><a href="#anatomy">One, two, and three lines</a></li><li><a href="#visuals">Avatars and images</a></li><li><a href="#navigation">Interactive rows and dividers</a></li><li><a href="#selection">Selection and segmented lists</a></li><li><a href="#radio">Single choice</a></li><li><a href="#checklist">Submission checklist with optional progress</a></li><li><a href="#no-progress">Checklist without progress</a></li><li><a href="#setup">Setup</a></li></ul></div></div></div></div></main>{{> footer }}<script type="module" src="/main.ts"></script><script type="module" src="/lists-demo.ts"></script></body></html>
+}</code></pre></div></details></section></div><div class="hide-on-small-only m3"><div class="toc-wrapper"><ul class="section table-of-contents"><li><a href="#anatomy">One, two, and three lines</a></li><li><a href="#visuals">Avatars and images</a></li><li><a href="#expandable">Expandable rows</a></li><li><a href="#navigation">Interactive rows and dividers</a></li><li><a href="#selection">Selection and segmented lists</a></li><li><a href="#radio">Single choice</a></li><li><a href="#checklist">Submission checklist with optional progress</a></li><li><a href="#no-progress">Checklist without progress</a></li><li><a href="#setup">Setup</a></li></ul></div></div></div></div></main>{{> footer }}<script type="module" src="/main.ts"></script><script type="module" src="/lists-demo.ts"></script></body></html>

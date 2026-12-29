@@ -45,6 +45,35 @@
             <p>For a spinner surrounding your logo or icon, see the <a href="loading.html">Loading component</a>.</p>
 
             <!-- Preloader Section-->
+            <div id="progress-ring" class="section scrollspy">
+              <h3 class="header">Circular progress with a value</h3>
+              <p>Hover over the 75% button or focus it with the keyboard to see what’s left to review.</p>
+              <div class="toolbar-group">
+                <span class="progress-ring" role="progressbar" aria-label="Upload" aria-valuenow="25" style="--progress: 25%">25%</span>
+                <button type="button" class="btn btn-expressive btn-icon tonal progress-ring"
+                  id="review-progress" aria-label="Review 75% complete. One file needs approval."
+                  style="--progress: 75%; --ring-size: 56px">75%</button>
+                <span class="progress-ring" role="progressbar" aria-label="Export" aria-valuenow="100"
+                  style="--progress: 100%; --ring-color: var(--md-sys-color-tertiary)">100%</span>
+              </div>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;div class="toolbar-group"&gt;
+  &lt;span class="progress-ring" role="progressbar" aria-label="Upload" aria-valuenow="25" style="--progress: 25%"&gt;25%&lt;/span&gt;
+  &lt;button type="button" class="btn btn-expressive btn-icon tonal progress-ring"
+    id="review-progress" aria-label="Review 75% complete. One file needs approval."
+    style="--progress: 75%; --ring-size: 56px"&gt;75%&lt;/button&gt;
+  &lt;span class="progress-ring" role="progressbar" aria-label="Export" aria-valuenow="100"
+    style="--progress: 100%; --ring-color: var(--md-sys-color-tertiary)"&gt;100%&lt;/span&gt;
+&lt;/div&gt;</code></pre></div>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import &#123; createTooltip &#125; from "kmaterialize/tippy";
+
+// Anchor the review status to the progress button
+const review = createTooltip(document.querySelector("#review-progress"), &#123;
+  content: "1 file still needs approval.",
+  placement: "top",
+&#125;);</code></pre></div>
+              <p>Set <code>--progress</code> as a percentage. Update the visible value and <code>aria-valuenow</code> together. For a button, keep its button role and include the value in its accessible name. Adjust <code>--ring-width</code> and <code>--ring-track</code> to change the stroke and background.</p>
+            </div>
+
             <div id="circular" class="section scrollspy">
               <h3 class="header">Circular</h3>
               <p>
@@ -347,6 +376,7 @@
               <div style="height: 1px">
                 <ul class="section table-of-contents">
                   <li><a href="#linear">Linear</a></li>
+                  <li><a href="#progress-ring">Circular progress</a></li>
                   <li><a href="#circular">Circular</a></li>
                   <li>
                     <a href="#circular-color">Circular Flashing Colors</a>
@@ -360,5 +390,6 @@
     </main>
     {{> footer }}
     <script type="module" src="/main.ts"></script>
+    <script type="module" src="/preloader-demo.ts"></script>
   </body>
 </html>

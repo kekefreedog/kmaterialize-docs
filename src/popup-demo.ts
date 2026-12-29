@@ -1,5 +1,5 @@
 import { Popup, Tabs } from "kmaterialize";
-import type { PopupOptions } from "kmaterialize";
+import type { PopupBounds, PopupOptions } from "kmaterialize";
 
 const status = document.querySelector<HTMLElement>("#popup-demo-status");
 
@@ -285,3 +285,20 @@ async function runInteractiveStepper() {
 }
 
 bind('popup-stepper-interactive', runInteractiveStepper);
+
+// Keep the window geometry only for this documentation visit
+let bounds: PopupBounds | undefined;
+
+// Reuse the reference element without rebuilding its contents
+bind("popup-floating", async () => {
+  // Let the reader continue editing while the dialog is visible
+  await Popup.floating({
+    title: "Reference",
+    content: document.querySelector<HTMLElement>("#popup-reference"),
+    bounds,
+    onBoundsChange: next => {
+      // Restore the last user-selected rectangle when reopening
+      bounds = next;
+    }
+  });
+});

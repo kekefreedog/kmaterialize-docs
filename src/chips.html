@@ -80,7 +80,19 @@ Chips.init(document.querySelectorAll('.chips'), {
           </code></pre></div>
               <div id="introduction">
                 <h3>Display chips</h3>
-
+                <h4>Compact status and initials</h4>
+                <p>Use a filled chip for a finished item and an outline for a pending item. Include a text label so the state remains clear in both themes.</p>
+                <span class="chip filled"><span class="chip-initials" aria-hidden="true">AL</span>Alex Lee</span>
+                <span class="chip chip-sm filled"
+                  style="--chip-color: var(--md-sys-color-tertiary-container); --chip-on-color: var(--md-sys-color-on-tertiary-container)">Reviewed</span>
+                <span class="chip chip-sm outlined" style="--chip-color: var(--md-sys-color-primary)">Pending</span>
+                <span class="chip chip-xs filled">New</span>
+                <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;span class="chip filled"&gt;&lt;span class="chip-initials" aria-hidden="true"&gt;AL&lt;/span&gt;Alex Lee&lt;/span&gt;
+&lt;span class="chip chip-sm filled"
+  style="--chip-color: var(--md-sys-color-tertiary-container); --chip-on-color: var(--md-sys-color-on-tertiary-container)"&gt;Reviewed&lt;/span&gt;
+&lt;span class="chip chip-sm outlined" style="--chip-color: var(--md-sys-color-primary)"&gt;Pending&lt;/span&gt;
+&lt;span class="chip chip-xs filled"&gt;New&lt;/span&gt;</code></pre></div>
+                <p>Choose the default 32px, <code>chip-sm</code> at 24px or <code>chip-xs</code> at 18px. Reserve the smallest sizes for display. Set <code>--chip-avatar-color</code> and <code>--chip-avatar-ink</code> to customize initials.</p>
 
                 <p class="caption">
                   Chips can be used to represent small blocks of information. They are most commonly used either for contacts or for tags.

@@ -12,6 +12,7 @@
           <div class="s12 m8 offset-m1 xl7 offset-xl1">
             <div id="introduction" class="section scrollspy">
               <p class="caption">Popup brings messages, confirmations, and input prompts into your Materialize theme. It uses <a href="https://sweetalert2.github.io/" target="_blank" rel="noopener">SweetAlert2</a> for dialog behavior, keyboard navigation, and focus management.</p>
+              <p>To inspect photos with a zoom toolbar and keyboard navigation, try <a href="media.html#image-viewer">Image Viewer on the Media page</a>.</p>
               <button id="popup-basic" class="btn filled" type="button">Open a popup</button>
               <p id="popup-demo-status" role="status" aria-live="polite">Try an example. All actions on this page are demonstrations.</p>
               <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">await M.Popup.fire(&#123;
@@ -350,6 +351,40 @@ await runInteractiveStepper();</code></pre></div>
               <p>Use <code>textContent</code> for user-provided values. Custom content from completed steps is removed when the next step begins; the final result stays visible until Close. The reusable interaction and styling live in kmaterialize.</p>
             </section>
 
+            <section id="floating" class="section scrollspy">
+              <h3 class="header">Floating window</h3>
+              <p>Keep a reference beside your work. Open the window, drag its title, and resize from the lower right. You can still type in the field on this page.</p>
+              <div class="input-field outlined mb-3">
+                <input type="text" id="workspace-draft" placeholder="Type while the window is open">
+                <label for="workspace-draft">Draft</label>
+              </div>
+              <button type="button" class="btn tonal rounded" id="popup-floating" aria-haspopup="dialog">Open reference</button>
+              <div hidden>
+                <div id="popup-reference">
+                  <strong>Lake study</strong>
+                  <p>Check that the mountain ridge and its reflection both fit the crop.</p>
+                  <img class="responsive-img" src="images/sample-1.jpg" alt="Mountains reflected in a lake">
+                  <p>Use a wider crop if either peak is cut off.</p>
+                </div>
+              </div>
+              <p>Tab to the title or resize control and press the arrow keys. Hold Shift to move by one pixel. Escape closes the window. Reopen this example to restore its last position and size.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import &#123; Popup &#125; from 'kmaterialize';
+
+let bounds;
+document.querySelector('#popup-floating').addEventListener('click', async () =&gt; &#123;
+  // Reuse the same element and remember the geometry in this view.
+  await Popup.floating(&#123;
+    title: 'Reference',
+    content: document.querySelector('#popup-reference'),
+    bounds,
+    onBoundsChange: next =&gt; &#123; bounds = next; &#125;
+  &#125;);
+&#125;);</code></pre></div>
+              <p><code>Popup.floating()</code> accepts plain text or an element in <code>content</code>. A live element returns to its parent on close. Pass <code>bounds</code> with any of <code>x</code>, <code>y</code>, <code>width</code> and <code>height</code> in viewport pixels. Set <code>draggable</code> or <code>resizable</code> to <code>false</code> to disable that control.</p>
+              <p>Set <code>target</code> to a panel element to keep delegated events and scoped styles active. Use <code>onOpen(popup)</code> to restore a reading position. <code>onDismiss()</code> runs when the user closes the card and skips temporary replacement by another dialog.</p>
+              <p>Pass an <code>AbortSignal</code> as <code>signal</code> to close the card when leaving a view. The window uses SweetAlert2 in non-modal mode. Opening another SweetAlert2 popup replaces it. The promise resolves on close or replacement.</p>
+            </section>
+
             <div id="toast" class="section scrollspy">
               <h3 class="header">Toast mode</h3>
               <p>SweetAlert2’s toast mode provides a compact notification that closes automatically.</p>
@@ -434,6 +469,7 @@ await M.Popup.close();</code></pre></div>
                   <li><a href="#async">Asynchronous actions</a></li>
                   <li><a href="#stepper">Async stepper</a></li>
                   <li><a href="#interactive-stepper">Interactive stepper</a></li>
+                  <li><a href="#floating">Floating window</a></li>
                   <li><a href="#toast">Toast mode</a></li>
                   <li><a href="#dragging">Draggable popup</a></li>
                   <li><a href="#options">Options and methods</a></li>

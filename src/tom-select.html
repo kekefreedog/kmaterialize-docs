@@ -102,6 +102,42 @@ import 'kmaterialize/dist/css/materialize.css';</code></pre></div>
             <section id="input-variants" class="section scrollspy">
               <h2 class="header">Examples and variants</h2>
               <div id="examples">
+                <h4>Long single selections</h4>
+                <p>Try typing in either field. The first keeps the selection on one line. The second grows to display the full name.</p>
+                <div class="row">
+                  <div class="s12 m6 input-field">
+                    <select id="tom-short" class="tomselected" data-select-compact data-select-overflow="ellipsis">
+                      <option selected>Final lighting review for the mountain pass at sunrise in winter</option>
+                      <option>Forest road</option>
+                    </select>
+                    <label for="tom-short">Compact project</label>
+                  </div>
+                  <div class="s12 m6 input-field outlined">
+                    <select id="tom-long" class="tomselected" data-select-overflow="wrap">
+                      <option selected>Final lighting review for the mountain pass at sunrise in winter</option>
+                      <option>Forest road</option>
+                    </select>
+                    <label for="tom-long">Full project name</label>
+                  </div>
+                </div>
+                <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;div class="row"&gt;
+  &lt;div class="s12 m6 input-field"&gt;
+    &lt;select id="tom-short" class="tomselected" data-select-compact data-select-overflow="ellipsis"&gt;
+      &lt;option selected&gt;Final lighting review for the mountain pass at sunrise in winter&lt;/option&gt;
+      &lt;option&gt;Forest road&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;label for="tom-short"&gt;Compact project&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class="s12 m6 input-field outlined"&gt;
+    &lt;select id="tom-long" class="tomselected" data-select-overflow="wrap"&gt;
+      &lt;option selected&gt;Final lighting review for the mountain pass at sunrise in winter&lt;/option&gt;
+      &lt;option&gt;Forest road&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;label for="tom-long"&gt;Full project name&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+                <p>When a parent panel clips the menu, pass <code>settings: &#123; dropdownParent: 'body' &#125;</code> to <code>TomSelectField.init()</code>. The library styles the menu in either location.</p>
+              <p>Use <code>scroll</code> for horizontal scrolling. These modes reserve space for the caret and hide it when disabled. Override <code>--select-caret-space</code> if your field has an extra suffix.</p>
                 <div class="row">
                   <div class="s12 m6">
                     <h5>Placeholder</h5>
@@ -390,6 +426,14 @@ import 'kmaterialize/dist/css/materialize.css';</code></pre></div>
                     </tr>
                   </thead>
                   <tbody>
+                    <tr>
+                      <td>data-select-compact</td>
+                      <td>Use a 40px minimum field height for a denser layout.</td>
+                    </tr>
+                    <tr>
+                      <td>data-select-overflow</td>
+                      <td>Use ellipsis, wrap or scroll on a single value. Multiple selections support wrap and scroll.</td>
+                    </tr>
                     <tr>
                       <td>data-select-tag</td>
                       <td>Allows creating new options (tagging); also enables the drag-drop reorder plugin.</td>

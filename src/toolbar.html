@@ -279,6 +279,89 @@ controls.addEventListener('buttonaction', (event) => {
 &lt;/div&gt;</code></pre></div>
             </div>
 
+            <section id="compact" class="section scrollspy">
+              <h3>Compact tracks and native zoom</h3>
+              <p>Choose a photo, then use − and + to zoom. Click the percentage to reset to 100%.</p>
+              <div class="toolbar toolbar-compact toolbar-wrap">
+                <div class="toolbar-track" role="group" aria-label="Photo"
+                  style="--toolbar-track-active: var(--md-sys-color-tertiary); --toolbar-track-on-active: var(--md-sys-color-on-tertiary)">
+                  <span class="toolbar-track-indicator" aria-hidden="true"></span>
+                  <button class="toolbar-track-item is-active" type="button" aria-pressed="true"
+                    data-src="images/sample-1.jpg" data-alt="Mountain peaks reflected in a lake">Lake</button>
+                  <button class="toolbar-track-item" type="button" aria-pressed="false"
+                    data-src="images/parallax1.jpg" data-alt="Boats moored between colorful houses">Canal</button>
+                  <button class="toolbar-track-item" type="button" aria-pressed="false"
+                    data-src="images/parallax2.jpg" data-alt="Red suspension bridge against a blue sky">Bridge</button>
+                </div>
+                <div id="native-zoom" class="toolbar toolbar-zoom" role="group" aria-label="Zoom"
+                  data-zoom="100" data-zoom-min="75" data-zoom-max="150" data-zoom-step="25">
+                  <button class="btn text toolbar-zoom-out" type="button" aria-label="Zoom out">
+                    <i aria-hidden="true">−</i>
+                  </button>
+                  <button class="btn tonal toolbar-zoom-reset" type="button" aria-label="Reset zoom">100%</button>
+                  <button class="btn text toolbar-zoom-in" type="button" aria-label="Zoom in">
+                    <i aria-hidden="true">+</i>
+                  </button>
+                </div>
+              </div>
+              <div style="overflow: hidden; border-radius: 12px; background: var(--md-sys-color-surface-variant)">
+                <img id="native-zoom-preview" src="images/sample-1.jpg" alt="Mountain peaks reflected in a lake"
+                  style="display: block; width: 100%; height: 220px; object-fit: cover">
+              </div>
+              <output id="native-zoom-level" aria-live="polite">Scale 100%</output>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;div class="toolbar toolbar-compact toolbar-wrap"&gt;
+  &lt;div class="toolbar-track" role="group" aria-label="Photo"
+    style="--toolbar-track-active: var(--md-sys-color-tertiary); --toolbar-track-on-active: var(--md-sys-color-on-tertiary)"&gt;
+    &lt;span class="toolbar-track-indicator" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;button class="toolbar-track-item is-active" type="button" aria-pressed="true"
+      data-src="images/sample-1.jpg" data-alt="Mountain peaks reflected in a lake"&gt;Lake&lt;/button&gt;
+    &lt;button class="toolbar-track-item" type="button" aria-pressed="false"
+      data-src="images/parallax1.jpg" data-alt="Boats moored between colorful houses"&gt;Canal&lt;/button&gt;
+    &lt;button class="toolbar-track-item" type="button" aria-pressed="false"
+      data-src="images/parallax2.jpg" data-alt="Red suspension bridge against a blue sky"&gt;Bridge&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div id="native-zoom" class="toolbar toolbar-zoom" role="group" aria-label="Zoom"
+    data-zoom="100" data-zoom-min="75" data-zoom-max="150" data-zoom-step="25"&gt;
+    &lt;button class="btn text toolbar-zoom-out" type="button" aria-label="Zoom out"&gt;
+      &lt;i aria-hidden="true"&gt;−&lt;/i&gt;
+    &lt;/button&gt;
+    &lt;button class="btn tonal toolbar-zoom-reset" type="button" aria-label="Reset zoom"&gt;100%&lt;/button&gt;
+    &lt;button class="btn text toolbar-zoom-in" type="button" aria-label="Zoom in"&gt;
+      &lt;i aria-hidden="true"&gt;+&lt;/i&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div style="overflow: hidden; border-radius: 12px; background: var(--md-sys-color-surface-variant)"&gt;
+  &lt;img id="native-zoom-preview" src="images/sample-1.jpg" alt="Mountain peaks reflected in a lake"
+    style="display: block; width: 100%; height: 220px; object-fit: cover"&gt;
+&lt;/div&gt;
+&lt;output id="native-zoom-level" aria-live="polite"&gt;Scale 100%&lt;/output&gt;</code></pre></div>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">// Use the same image for every zoom level
+const preview = document.querySelector('#native-zoom-preview');
+
+// Change the photo without resetting the scale
+for (const photo of document.querySelectorAll('#compact [data-src]')) &#123;
+  // Respond to keyboard and pointer selection
+  photo.addEventListener('click', () =&gt; &#123;
+    // Update the description with the current photo
+    preview.alt = photo.dataset.alt;
+
+    // Display the selected photo
+    preview.src = photo.dataset.src;
+  &#125;);
+&#125;
+
+// Let the toolbar handle bounds and reset
+document.querySelector('#native-zoom').addEventListener('zoomchange', (event) =&gt; &#123;
+  // Scale the photo within its fixed frame
+  preview.style.transform = 'scale(' + event.detail.value / 100 + ')';
+
+  // Announce the applied zoom level
+  document.querySelector('#native-zoom-level').textContent = 'Scale ' + event.detail.value + '%';
+&#125;);</code></pre></div>
+              <p>Initialize both toolbar elements, including the nested group. With <code>data-zoom</code> the library manages the limits, reset and disabled buttons. Without it, the application owns the controls. Customize the track with <code>--toolbar-track-surface</code>, <code>--toolbar-track-border</code>, <code>--toolbar-track-active</code> and <code>--toolbar-track-on-active</code>.</p>
+            </section>
+
             <div id="slider" class="section scrollspy">
               <h3 class="header">Slider</h3>
               <p>
@@ -668,6 +751,7 @@ var instances = M.Toolbar.init(elems, options);</code></pre></div>
                   <li><a href="#introduction">Introduction</a></li>
                   <li><a href="#groups">Groups</a></li>
                   <li><a href="#track">Track</a></li>
+                  <li><a href="#compact">Compact tracks and zoom</a></li>
                   <li><a href="#slider">Slider</a></li>
                   <li><a href="#dropdown">Dropdown</a></li>
                   <li><a href="#search">Expandable Search</a></li>

@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     {{> head }}
+    {{!-- Keep direct links and redirected viewer examples below the fixed docs header. --}}
+    <style>
+      html { scroll-padding-top: 72px; }
+    </style>
   </head>
   <body>
     {{> navbar }}
@@ -9,163 +13,321 @@
       {{> intro}}
       <div class="container">
         <div class="row">
-          <div class="col s12 m8 offset-m1 xl7 offset-xl1">
-            <p class="caption">Media components include things that have to do with large media objects like Images, Video, Audio, etc.</p>
+          <div class="s12 m8 offset-m1 xl7 offset-xl1">
+            {{!-- Compare the public image components before choosing an implementation. --}}
+            <section id="image-previews" class="section scrollspy">
+              <div class="row g-3">
+                <div class="s12 m6">
+                  <h5>Simple popup</h5>
+                  <img id="media-simple" class="materialboxed responsive-img" src="images/sample-1.jpg" alt="Snowy mountain peaks reflected in a turquoise lake" style="border-radius: 16px">
+                  <p>Enlarge one photo. Click again or press <kbd>Esc</kbd> to close.</p>
+                  <button id="open-materialbox" type="button" class="btn btn-expressive rounded tonal">Open popup</button>
+                </div>
+                <div class="s12 m6">
+                  <h5>Advanced viewer</h5>
+                  <a id="media-advanced" href="images/parallax1.jpg" aria-haspopup="dialog">
+                    <img class="responsive-img" style="display: block; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px" src="images/parallax1.jpg" alt="Boats moored between colorful houses on a canal">
+                  </a>
+                  <p>Browse a gallery, zoom into details, pan and download originals.</p>
+                  <button id="open-viewer" type="button" class="btn btn-expressive rounded tonal" aria-haspopup="dialog">Open viewer</button>
+                </div>
+              </div>
+            </section>
 
-            <div id="materialbox" class="scrollspy section">
-              <h3 class="header">Material Box</h3>
-              <p class="caption">
-                Material box is a material design implementation of the Lightbox plugin. When a user clicks on an image that can be enlarged, Material box centers the image and
-                enlarges it in a smooth, non-jarring manner. To dismiss the image, the user can either click on the image again, scroll away, or press the ESC key.
-              </p>
-              <img class="materialboxed responsive-img" width="650" alt="Material Box sample image" src="images/sample-1.jpg" />
+            {{!-- A single image needs only Materialbox and the standard stylesheet. --}}
+            <section id="materialbox" class="scrollspy section">
+              <h3 class="header">Simple popup</h3>
+              <p>Use <code>Materialbox</code> to enlarge a single image in place. Add <code>materialboxed</code> to the image and initialize it once. Click the image, scroll or press <kbd>Esc</kbd> to dismiss it.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;img class="materialboxed responsive-img" src="images/sample-1.jpg"
+     alt="Snowy mountain peaks reflected in a turquoise lake"&gt;</code></pre></div>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import 'kmaterialize/dist/css/materialize.min.css';
+import &#123; Materialbox &#125; from 'kmaterialize';
 
-              <p>Creating the above image with the effect is as simple as adding a <code class="language-html">materialboxed</code> class to the image tag.</p>
-              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;img class="materialboxed" width="650" alt="Material Box sample image" src="images/sample-1.jpg"&gt;</code></pre></div>
+// Initialize the images after the page markup loads
+Materialbox.init(document.querySelectorAll('.materialboxed'));</code></pre></div>
+              <p>If your page already calls <code>M.AutoInit()</code>, it initializes these images for you.</p>
 
-              <h4>Initialization</h4>
-              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">
-  document.addEventListener('DOMContentLoaded', function() {
-    const elems = document.querySelectorAll('.materialboxed');
-    const instances = Materialbox.init(elems, {
-      // specify options here
-    });
-  });
-        </code></pre></div>
+              <details>
+                <summary>Materialbox options, methods and captions</summary>
+                <h4>Options</h4>
+                <table class="striped">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Type</th>
+                      <th>Default</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
 
-              <h4>Options</h4>
+                  <tbody>
+                    <tr>
+                      <td>inDuration</td>
+                      <td>Number</td>
+                      <td>275</td>
+                      <td>Transition in duration in milliseconds.</td>
+                    </tr>
+                    <tr>
+                      <td>outDuration</td>
+                      <td>Number</td>
+                      <td>200</td>
+                      <td>Transition out duration in milliseconds.</td>
+                    </tr>
+                    <tr>
+                      <td>onOpenStart</td>
+                      <td>Function</td>
+                      <td>null</td>
+                      <td>Callback function called before materialbox is opened.</td>
+                    </tr>
+                    <tr>
+                      <td>onOpenEnd</td>
+                      <td>Function</td>
+                      <td>null</td>
+                      <td>Callback function called after materialbox is opened.</td>
+                    </tr>
+                    <tr>
+                      <td>onCloseStart</td>
+                      <td>Function</td>
+                      <td>null</td>
+                      <td>Callback function called before materialbox is closed.</td>
+                    </tr>
+                    <tr>
+                      <td>onCloseEnd</td>
+                      <td>Function</td>
+                      <td>null</td>
+                      <td>Callback function called after materialbox is closed.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Methods</h4>
+                <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">// Get the initialized image
+const image = Materialbox.getInstance(document.querySelector('.materialboxed'));
+
+// Enlarge the image
+image.open();
+
+// Dismiss the popup
+image.close();
+
+// Remove the handlers when the image leaves the page
+image.destroy();</code></pre></div>
+
+                <h4>Properties</h4>
+                <table class="striped">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>el</td>
+                      <td>Element</td>
+                      <td>The DOM element the plugin was initialized with.</td>
+                    </tr>
+                    <tr>
+                      <td>options</td>
+                      <td>Object</td>
+                      <td>The options the instance was initialized with.</td>
+                    </tr>
+                    <tr>
+                      <td>overlayActive</td>
+                      <td>Boolean</td>
+                      <td>If the materialbox overlay is showing.</td>
+                    </tr>
+                    <tr>
+                      <td>doneAnimating</td>
+                      <td>Boolean</td>
+                      <td>Whether the image transition has finished.</td>
+                    </tr>
+                    <tr>
+                      <td>caption</td>
+                      <td>String</td>
+                      <td>Caption if specified.</td>
+                    </tr>
+                    <tr>
+                      <td>originalWidth</td>
+                      <td>Number</td>
+                      <td>Original width of image.</td>
+                    </tr>
+                    <tr>
+                      <td>originalHeight</td>
+                      <td>Number</td>
+                      <td>Original height of image.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h4>Captions</h4>
+                <p>Add <code>data-caption</code> to show a caption under the enlarged photo.</p>
+                <img class="materialboxed" data-caption="A tree-lined path through the park" width="250" alt="A tree-lined path through the park" src="images/placeholder/800x400_d.jpg" />
+                <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;img class="materialboxed" data-caption="A tree-lined path through the park" width="250" alt="Sample image for Material Box with caption" src="images/placeholder/800x400_d.jpg"&gt;</code></pre></div>
+              </details>
+            </section>
+
+            {{!-- Each thumbnail opens the same viewer at its own position. --}}
+            <section id="image-viewer" class="section scrollspy">
+              <h3 class="header">Advanced viewer</h3>
+              <p><code>ImageViewer</code> opens the selected image with a rounded toolbar and loads the others as you browse.</p>
+              <p id="gallery">Open any photo. Use the arrows to browse, zoom in on a detail and drag the image to pan. Press <kbd>F</kbd> to see the whole photo again.</p>
+              <div id="viewer-gallery" class="image-viewer-gallery" style="--thumbnail-ratio: 4 / 3; --thumbnail-fit: cover">
+                <figure>
+                  <a class="image-viewer-thumbnail" href="images/sample-1.jpg" data-title="Alpine lake">
+                    <img loading="lazy" src="images/sample-1.jpg" alt="Snowy mountain peaks reflected in a turquoise lake">
+                    <span class="image-viewer-badge">Alpine lake</span>
+                  </a>
+                </figure>
+                <figure>
+                  <a class="image-viewer-thumbnail" href="images/parallax1.jpg" data-title="Canal houses">
+                    <img loading="lazy" src="images/parallax1.jpg" alt="Boats moored between colorful houses on a canal">
+                    <span class="image-viewer-badge">Canal houses</span>
+                  </a>
+                </figure>
+                <figure>
+                  <a class="image-viewer-thumbnail" href="images/parallax2.jpg" data-title="Bridge tower">
+                    <img loading="lazy" src="images/parallax2.jpg" alt="Red suspension bridge tower viewed from below against a blue sky">
+                    <span class="image-viewer-badge">Bridge tower</span>
+                  </a>
+                </figure>
+              </div>
+              <p>Group thumbnail links inside <code>image-viewer-gallery</code>. Use the original file for the link and a smaller preview for the image. Put a caption or a separate action beside the link inside its figure.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;div class="image-viewer-gallery" id="photos"&gt;
+                &lt;a class="image-viewer-thumbnail" href="images/sample-1.jpg" data-title="Alpine lake"&gt;
+                  &lt;img loading="lazy" src="images/sample-1.jpg" alt="A lake in the mountains"&gt;
+                  &lt;span class="image-viewer-badge"&gt;Photo 1&lt;/span&gt;
+                &lt;/a&gt;
+              &lt;/div&gt;</code></pre></div>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import &#123; ImageViewer &#125; from 'kmaterialize';
+
+// Bind once after rendering the thumbnails.
+const dispose = ImageViewer.gallery(document.querySelector('#photos'));
+
+// Call dispose() before replacing the gallery.</code></pre></div>
+              <p>Each preview reports <code>data-image-state</code> as <code>loading</code>, <code>ready</code> or <code>error</code>. Set <code>--thumbnail-size</code>, <code>--thumbnail-ratio</code>, <code>--thumbnail-fit</code>, <code>--thumbnail-radius</code> and <code>--thumbnail-gap</code> on the gallery. For protected originals, supply <code>items</code> in link order with the same loaders, <code>signal</code> and <code>onReady</code> options as the viewer below.</p>
+              <p>When you pass one image, the toolbar omits the arrows and counter.</p>
+              <button id="viewer-single" class="btn btn-expressive rounded tonal" type="button" aria-haspopup="dialog">Open one image</button>
+            </section>
+
+            {{!-- Use the same public entry point as the live example. --}}
+            <section id="setup" class="section scrollspy">
+              <h4>Open an image</h4>
+              <p>Image Viewer uses <a href="popup.html">Popup</a> for focus and dismissal and a <a href="toolbar.html">Toolbar</a> for its controls. Install the SweetAlert2 peer, load its CSS before kmaterialize, and include the <a href="icons.html">Material Icons</a> font.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-bash">npm install kmaterialize sweetalert2</code></pre></div>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import 'sweetalert2/dist/sweetalert2.min.css';
+import 'kmaterialize/dist/css/materialize.min.css';
+import &#123; ImageViewer &#125; from 'kmaterialize';
+
+// Open from a button or thumbnail
+await ImageViewer.open(&#123;
+  items: [&#123;
+    src: 'images/sample-1.jpg',
+    name: 'alpine-lake.jpg',
+    title: 'Alpine lake',
+    alt: 'Snowy mountain peaks reflected in a turquoise lake'
+  &#125;]
+&#125;);</code></pre></div>
+              <p>With browser scripts, load SweetAlert2 before kmaterialize and call <code>M.ImageViewer.open(options)</code>. The promise resolves on dismissal. No AutoInit call is needed.</p>
+            </section>
+
+            <section id="navigation" class="section scrollspy">
+              <h4>Start on a thumbnail</h4>
+              <p>Pass the images in display order. <code>index</code> starts at zero, so this example opens the second photo. Navigation wraps at both ends. Each photo opens fitted to the available space.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">// Keep the original file available for download
+const items = [
+  &#123; src: 'images/sample-1.jpg', name: 'lake.jpg', alt: 'Alpine lake' &#125;,
+  &#123; src: 'images/parallax1.jpg', name: 'canal.jpg', alt: 'Canal houses' &#125;,
+  &#123; src: 'images/parallax2.jpg', name: 'bridge.jpg', alt: 'Bridge tower' &#125;
+];
+
+// Start at the canal photo
+await ImageViewer.open(&#123; items, index: 1 &#125;);</code></pre></div>
               <table class="striped">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-
+                <thead><tr><th>Control</th><th>Action</th></tr></thead>
                 <tbody>
-                  <tr>
-                    <td>inDuration</td>
-                    <td>Number</td>
-                    <td>275</td>
-                    <td>Transition in duration in milliseconds.</td>
-                  </tr>
-                  <tr>
-                    <td>outDuration</td>
-                    <td>Number</td>
-                    <td>200</td>
-                    <td>Transition out duration in milliseconds.</td>
-                  </tr>
-                  <tr>
-                    <td>onOpenStart</td>
-                    <td>Function</td>
-                    <td>null</td>
-                    <td>Callback function called before materialbox is opened.</td>
-                  </tr>
-                  <tr>
-                    <td>onOpenEnd</td>
-                    <td>Function</td>
-                    <td>null</td>
-                    <td>Callback function called after materialbox is opened.</td>
-                  </tr>
-                  <tr>
-                    <td>onCloseStart</td>
-                    <td>Function</td>
-                    <td>null</td>
-                    <td>Callback function called before materialbox is closed.</td>
-                  </tr>
-                  <tr>
-                    <td>onCloseEnd</td>
-                    <td>Function</td>
-                    <td>null</td>
-                    <td>Callback function called after materialbox is closed.</td>
-                  </tr>
+                  <tr><td>← / →</td><td>Show the previous or next image.</td></tr>
+                  <tr><td>− / +</td><td>Zoom around the center of the image area.</td></tr>
+                  <tr><td>Fill / Fit</td><td>Cover the viewport or show the complete image. <kbd>F</kbd> always fits.</td></tr>
+                  <tr><td>Alt / Option + click</td><td>Zoom toward the pointer. Hold Shift as well to zoom out.</td></tr>
+                  <tr><td>Drag</td><td>Pan an enlarged image with a mouse, pen or touch.</td></tr>
+                  <tr><td>Download</td><td>Save the active original at its original resolution.</td></tr>
+                  <tr><td>Escape / Close</td><td>Dismiss the viewer and return focus to the trigger.</td></tr>
                 </tbody>
               </table>
+            </section>
 
-              <h4>Methods</h4>
-              <blockquote>
-                <p>All the methods are called on the plugin instance. You can get the plugin instance like this:</p>
-                <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">
-                  const instance = Materialbox.getInstance(elem);
-          </code></pre></div>
-              </blockquote>
-              <h5 class="method-header">.open();</h5>
-              <p>Open materialbox</p>
-              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">
-  instance.open();
-        </code></pre></div>
+            <section id="sources" class="section scrollspy">
+              <h4>Files and protected images</h4>
+              <p>Pass a local <code>File</code> or <code>Blob</code> directly, or provide a loader for a protected image. The viewer calls the loader only when the image is selected. Switching images or closing the dialog aborts that request and releases any object URL created by the viewer.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">// Use your own authenticated image endpoint
+await ImageViewer.open(&#123;
+  items: [&#123;
+    name: 'proof.png',
+    alt: 'Latest color proof',
+    src: async (signal) =&gt; &#123;
+      // Cancel the read when the user leaves this image
+      const response = await fetch('/proofs/current.png', &#123; signal &#125;);
 
-              <h5 class="method-header">.close();</h5>
-              <p>Close materialbox</p>
-              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">
-  instance.close();
-        </code></pre></div>
+      // Report an unavailable file inside the viewer
+      if (!response.ok) throw new Error('Proof unavailable');
 
-              <h5 class="method-header">.destroy();</h5>
-              <p>Destroy plugin instance and teardown</p>
-              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">
-  instance.destroy();
-        </code></pre></div>
+      // Hand the original bytes to the viewer
+      return response.blob();
+    &#125;
+  &#125;]
+&#125;);</code></pre></div>
+              <p>For direct links, browsers may open a cross-origin file instead of saving it. Use a same-origin URL or a loader that returns an authorized Blob when the filename matters.</p>
+            </section>
 
-              <h4>Properties</h4>
-              <table class="striped">
-                <thead>
-                  <tr>
-                    <th>Name</th>
-                    <th>Type</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
+            <section id="options" class="section scrollspy">
+              <h4>Options and custom actions</h4>
+              <p><code>ImageViewer.open(options)</code> accepts <code>ImageViewerOptions</code>. Each entry in <code>items</code> is an <code>ImageViewerItem</code>.</p>
+              <dl>
+                <dt><code>items</code></dt>
+                <dd>A nonempty array. Each entry requires <code>src</code>, which can be a URL, a Blob, a File or an async loader that receives an AbortSignal and returns a Blob.</dd>
+                <dt><code>name</code>, <code>title</code>, <code>alt</code></dt>
+                <dd>Optional item fields for the download filename, toolbar heading and image description. The heading defaults to the filename. A local File supplies its own name.</dd>
+                <dt><code>download</code></dt>
+                <dd>Set this item field to <code>false</code> to hide its download action. It defaults to <code>true</code>.</dd>
+                <dt><code>index</code></dt>
+                <dd>Initial image position, default <code>0</code>. An empty gallery or out-of-range index rejects with a RangeError.</dd>
+                <dt><code>signal</code></dt>
+                <dd>An optional AbortSignal for the whole dialog. Abort it when leaving the page.</dd>
+                <dt><code>errorMessage</code></dt>
+                <dd>Text shown when an image fails. Navigation stays available.</dd>
+                <dt><code>onReady(context)</code></dt>
+                <dd>Runs after each successful decode. The <code>ImageViewerContext</code> includes <code>index</code>, the resolved <code>source</code>, a toolbar group named <code>actions</code>, a <code>status</code> area, a per-image <code>signal</code> and a <code>close()</code> function. Check the signal after asynchronous work.</dd>
+              </dl>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">// Add an action for each image in the gallery above
+await ImageViewer.open(&#123;
+  items,
+  onReady(&#123; actions, index, signal, status &#125;) &#123;
+    // Create a rounded toolbar control
+    const button = document.createElement('button');
 
-                <tbody>
-                  <tr>
-                    <td>el</td>
-                    <td>Element</td>
-                    <td>The DOM element the plugin was initialized with.</td>
-                  </tr>
-                  <tr>
-                    <td>options</td>
-                    <td>Object</td>
-                    <td>The options the instance was initialized with.</td>
-                  </tr>
-                  <tr>
-                    <td>overlayActive</td>
-                    <td>Boolean</td>
-                    <td>If the materialbox overlay is showing.</td>
-                  </tr>
-                  <tr>
-                    <td>doneAnimating</td>
-                    <td>Boolean</td>
-                    <td>If the carousel is no longer being animated.</td>
-                  </tr>
-                  <tr>
-                    <td>caption</td>
-                    <td>String</td>
-                    <td>Caption if specified.</td>
-                  </tr>
-                  <tr>
-                    <td>originalWidth</td>
-                    <td>Number</td>
-                    <td>Original width of image.</td>
-                  </tr>
-                  <tr>
-                    <td>originalHeight</td>
-                    <td>Number</td>
-                    <td>Original height of image.</td>
-                  </tr>
-                </tbody>
-              </table>
+    // Keep the action independent of surrounding forms
+    button.type = 'button';
 
-              <h4>Captions</h4>
-              <p>
-                It is very easy to add a short caption to your photo. Just add the caption as a
-                <code class="language-html">data-caption</code> attribute.
-              </p>
-              <img class="materialboxed" data-caption="A picture of a way with a group of trees in a park" width="250" src="images/placeholder/800x400_d.jpg" />
-              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;img class="materialboxed" data-caption="A picture of a way with a group of trees in a park" width="250" alt="Sample image for Material Box with caption" src="images/placeholder/800x400_d.jpg"&gt;</code></pre></div>
-            </div>
+    // Use the active theme
+    button.className = 'btn btn-expressive btn-sm rounded tonal';
+
+    // Label the action
+    button.textContent = 'Details';
+
+    // Bind the action for this image only
+    button.addEventListener('click', () =&gt; &#123;
+      // Show the current image description
+      status.textContent = items[index].alt;
+    &#125;, &#123; signal &#125;);
+
+    // Place the action beside the zoom controls
+    actions.append(button);
+  &#125;
+&#125;);</code></pre></div>
+            </section>
 
             <!--  Slider Section  -->
             <div id="slider" class="scrollspy section">
@@ -405,16 +567,18 @@
           </div>
 
           <!-- Table of Contents -->
-          <div class="col hide-on-small-only m3 xl3">
+          <div class="hide-on-small-only m3 xl3">
             <div class="toc-wrapper">
               <div style="height: 1px">
                 <ul class="section table-of-contents">
-                  <li>
-                    <a href="#materialbox">Material Box</a>
-                  </li>
-                  <li>
-                    <a href="#slider">Slider</a>
-                  </li>
+                  <li><a href="#image-previews">Compare previews</a></li>
+                  <li><a href="#materialbox">Simple popup</a></li>
+                  <li><a href="#image-viewer">Advanced viewer</a></li>
+                  <li><a href="#setup">Viewer setup</a></li>
+                  <li><a href="#navigation">Navigation</a></li>
+                  <li><a href="#sources">Files and loaders</a></li>
+                  <li><a href="#options">Options and actions</a></li>
+                  <li><a href="#slider">Slider</a></li>
                 </ul>
               </div>
             </div>
@@ -424,5 +588,6 @@
     </main>
     {{> footer }}
     <script type="module" src="/main.ts"></script>
+    <script type="module" src="/image-viewer-demo.ts"></script>
   </body>
 </html>

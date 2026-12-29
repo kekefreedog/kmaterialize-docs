@@ -81,6 +81,19 @@ export const config = {
     },
     { id: "footer", url: "footer.html", name: "Footer" },
     { id: "icons", url: "icons.html", name: "Icons" },
+    // Keep both image examples searchable under the shared Media page.
+    {
+      id: "materialbox",
+      url: "media.html#materialbox",
+      name: "Materialbox",
+      description: "Open a single image in a simple popup.",
+    },
+    {
+      id: "imageviewer",
+      url: "media.html#image-viewer",
+      name: "Image Viewer",
+      description: "Inspect one image or browse a gallery with zoom, pan and download controls.",
+    },
     { id: "navbar", url: "navbar.html", name: "Navbar" },
     { id: "pagination", url: "pagination.html", name: "Pagination" },
     { id: "preloader", url: "preloader.html", name: "Preloader" },
@@ -103,7 +116,7 @@ export const config = {
       id: "media",
       url: "media.html",
       name: "Media",
-      description: "Use Box and Slider to present your media content in a cool way.",
+      description: "Try a simple popup, a zoomable gallery or a slider.",
     },
     { id: "modals", url: "modals.html", name: "Modals" },
     { id: "parallax", url: "parallax.html", name: "Parallax" },
