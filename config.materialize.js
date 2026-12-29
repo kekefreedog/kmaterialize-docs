@@ -98,6 +98,12 @@ export const config = {
     { id: "pagination", url: "pagination.html", name: "Pagination" },
     { id: "preloader", url: "preloader.html", name: "Preloader" },
     {
+      id: "cookieconsent",
+      url: "cookie-consent.html",
+      name: "Cookie Consent",
+      description: "Let visitors accept, reject or choose optional cookies by purpose.",
+    },
+    {
       id: "popup",
       url: "popup.html",
       name: "Popup",
@@ -223,6 +229,7 @@ export const config = {
         { id: "cards" },
         { id: "code" },
         { id: "collections" },
+        { id: "cookieconsent" },
         { id: "spreadsheet" },
         { id: "lists" },
         { id: "floatingactionbutton" },

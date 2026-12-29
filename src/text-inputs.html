@@ -320,6 +320,16 @@ import 'kmaterialize';</code></pre></div>
   &lt;/button&gt;
 &lt;/div&gt;</code></pre></div>
                 <p>Load kmaterialize JavaScript to enable the action, including buttons inserted later. Use unique input IDs and <code>type="button"</code> to avoid submitting the form.</p>
+                {{!-- Compare the same message in both supported clipboard formats. --}}
+                <h4>Formatted content</h4>
+                <p id="copy-message">The studio is booked for <strong>Thursday</strong> from <mark>10 am to noon</mark>.</p>
+                <button type="button" class="btn tonal" data-copy-target="#copy-message" data-copy-format="html"><i class="material-icons" aria-hidden="true">content_copy</i> Copy formatted</button>
+                <button type="button" class="btn text" data-copy-target="#copy-message" data-copy-format="text"><i class="material-icons" aria-hidden="true">content_copy</i> Copy plain text</button>
+                <p>Paste into a rich text editor to compare. <code>html</code> offers the formatting and a plain text fallback. <code>text</code> copies only the words. Inputs and textareas always copy their literal value.</p>
+                <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;p id="message"&gt;Booked for &lt;strong&gt;Thursday&lt;/strong&gt;.&lt;/p&gt;
+&lt;button type="button" data-copy-target="#message" data-copy-format="html"&gt;Copy formatted&lt;/button&gt;
+&lt;button type="button" data-copy-target="#message" data-copy-format="text"&gt;Copy plain text&lt;/button&gt;</code></pre></div>
+                <p>For a custom button, import <code>copyContent</code> from <code>kmaterialize</code> and call <code>await copyContent(element, 'html')</code> in its click handler. You can also target an <a href="media.html#iframe-preview">HTML preview</a>.</p>
               </section>
 
               <div id="character-counter" class="section">

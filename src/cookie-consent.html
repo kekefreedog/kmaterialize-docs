@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head }}
+  </head>
+  <body>
+    {{> navbar }}
+    <main>
+      {{> intro }}
+      <div class="container">
+        <div class="row">
+          <div class="s12 m8 offset-m1 xl7 offset-xl1">
+            <section id="demo" class="section scrollspy">
+              <h3 class="header">Try the popup</h3>
+              <p>Open the popup, enable one switch and change the language to French. Your draft stays in place. Save your choice and reload to try it again. The demo uses a separate storage key and never starts either service.</p>
+              <button id="cookie-demo-open" class="btn filled" type="button" aria-haspopup="dialog">Cookie preferences</button>
+              <button id="cookie-demo-reset" class="btn text" type="button">Reset demo</button>
+              <p id="cookie-demo-status" role="status" aria-live="polite"></p>
+              <code id="cookie-demo-event"></code>
+            </section>
+
+            <section id="setup" class="section scrollspy">
+              <h3 class="header">Set up the dialog</h3>
+              <p>Load the Materialize stylesheet and initialize <code>CookieConsent</code> after the document body exists. It uses the Materialize dialog, expressive buttons, list items, dividers, chip and switches. The optional language field uses <a href="tom-select.html">Tom Select</a>. <code>CookieConsent</code> owns its controls, so there is no need to run <code>AutoInit()</code> on the popup.</p>
+              <p>Give visitors a way to review their decision from every page, for example a button in the site footer.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;button id="cookie-settings" type="button" class="btn text" aria-haspopup="dialog"&gt;
+  Cookie preferences
+&lt;/button&gt;</code></pre></div>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import 'kmaterialize/dist/css/materialize.min.css';
+import &#123; CookieConsent &#125; from 'kmaterialize';
+
+const cookies = CookieConsent.init(&#123;
+  storageKey: 'example.cookie-consent',
+  version: '1',
+  policyUrl: '/privacy',
+  categories: [
+    &#123; id: 'analytics', label: 'Analytics',
+      description: 'See which pages visitors use most.' &#125;,
+    &#123; id: 'video', label: 'Embedded videos',
+      description: 'Allow an external player to load videos.' &#125;
+  ],
+  onChange(choices) &#123;
+    // Keep optional content off until its purpose is approved
+    document.querySelectorAll('iframe[data-video-src]').forEach(frame =&gt; &#123;
+      // Load videos only after approval
+      if (choices?.video === true &amp;&amp; !frame.hasAttribute('src')) &#123;
+        // Connect the approved player
+        frame.src = frame.dataset.videoSrc;
+      &#125; else if (choices?.video !== true) &#123;
+        // Unload the player on withdrawal
+        frame.removeAttribute('src');
+      &#125;
+    &#125;);
+  &#125;
+&#125;);
+
+// Keep settings accessible after the initial decision
+document.querySelector('#cookie-settings').addEventListener('click', () =&gt; cookies.open());</code></pre></div>
+              <p>For a plain script build, load <code>materialize.min.js</code> and use <code>M.CookieConsent.init(options)</code>. For TypeScript, import <code>CookieConsentOptions</code>, <code>CookieCategory</code>, <code>CookieConsentLabels</code>, <code>CookieTranslation</code> and <code>CookiePreferences</code> from the same package.</p>
+            </section>
+
+            <section id="services" class="section scrollspy">
+              <h3 class="header">Control optional services</h3>
+              <p>The component records choices. Your application controls scripts, cookies, requests and embedded content. Leave optional scripts out of the initial HTML. For a video, put the URL in <code>data-video-src</code> and omit <code>src</code> until the visitor opts in.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;iframe title="Product tour" data-video-src="https://video.example/embed/tour"&gt;&lt;/iframe&gt;</code></pre></div>
+              <p>The callback runs synchronously on initialization and again after a decision, reset, expiry or change in another tab. A missing decision is <code>null</code>. Rejecting all returns a map with each optional ID set to <code>false</code>. Start a service only when its value is exactly <code>true</code>. Make handlers safe to run more than once.</p>
+              <p>On withdrawal, stop collection and clear the relevant stored data using each provider’s controls. Unloading a player alone cannot erase a provider’s cookies. Describe your actual purposes and providers in the linked policy. For French sites, see the <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/FAQ">CNIL guidance on cookies and trackers</a>.</p>
+            </section>
+
+            <section id="languages" class="section scrollspy">
+              <h3 class="header">Change the language</h3>
+              <p>Enable <code>showLanguageSelector</code> to use an outlined <code>TomSelectField</code> like the one in the demo. Install the optional peer with <code>npm install tom-select</code>. Load its base stylesheet before Materialize.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import 'tom-select/dist/css/tom-select.default.css';
+import 'kmaterialize/dist/css/materialize.min.css';
+import &#123; CookieConsent &#125; from 'kmaterialize';</code></pre></div>
+              <p>For a plain script page, load the same CSS and <code>tom-select.complete.min.js</code> before opening the dialog. The component initializes the field on first open. Use <code>await consent.ready</code> after opening to wait for setup or a native fallback.</p>
+              <p>The popup starts in English regardless of the browser language. English and French are built in. Each application supplies the names and descriptions of its optional services. Match them by their original IDs to keep existing choices valid.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">// Initialize once when the application mounts
+const consent = CookieConsent.init(&#123;
+  language: 'en',
+  fallbackLanguage: 'en',
+  showLanguageSelector: true,
+  categories: [
+    &#123; id: 'video', label: 'Videos', description: 'Load embedded videos.' &#125;
+  ],
+  translations: &#123;
+    fr: &#123;
+      categories: &#123;
+        video: &#123; label: 'Vidéos', description: 'Charger les vidéos intégrées.' &#125;
+      &#125;
+    &#125;,
+    'fr-CA': &#123;
+      name: 'Français (Canada)',
+      labels: &#123; title: 'Préférences de témoins' &#125;
+    &#125;
+  &#125;,
+  onLanguageChange: language =&gt; console.log(language)
+&#125;);
+
+// Follow a language change from the host without losing unsaved edits
+consent.setLanguage('fr-CA');</code></pre></div>
+              <p><code>showLanguageSelector</code> defaults to <code>false</code>. Enable it for the Tom Select picker or call <code>setLanguage(tag)</code> from your framework. Read the effective tag from <code>consent.language</code>. The component leaves language persistence to the host.</p>
+              <p>Language tags ignore case and accept underscores. A regional translation takes precedence over its base language, then <code>fallbackLanguage</code>, then English. Each missing purpose falls back to its configured text. Add a language under <code>translations</code> with a display <code>name</code>, <code>labels</code> and <code>categories</code>. Global <code>labels</code> override every language.</p>
+            </section>
+
+            <section id="frameworks" class="section scrollspy">
+              <h3 class="header">Framework integration</h3>
+              <p>Initialize on mount and call <code>destroy()</code> on unmount. Hooks run synchronously, including the first <code>onChange</code> during initialization. Use the controller passed to <code>onOpen</code> and <code>onFallback</code> when you need access before <code>init()</code> returns.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">// Bind the component to the host's state and fallback view
+function mountCookies(store, categories) &#123;
+  // Keep the application state in sync with every decision
+  const controller = CookieConsent.init(&#123;
+    categories,
+    language: store.language,
+    onChange: choices =&gt; store.setCookiePreferences(choices),
+    onLanguageChange: tag =&gt; store.setLanguage(tag),
+    onFallback(reason, instance) &#123;
+      // Use host controls when native dialogs are unavailable
+      if (reason === 'dialog') &#123;
+        // Connect only explicit user actions to these methods
+        store.showCookieSettings(&#123;
+          accept: () =&gt; instance.acceptAll(),
+          reject: () =&gt; instance.rejectAll(),
+          save: choices =&gt; instance.save(choices)
+        &#125;);
+      &#125;
+    &#125;
+  &#125;);
+
+  // Return the cleanup function to the host lifecycle
+  return () =&gt; controller.destroy();
+&#125;</code></pre></div>
+              <dl>
+                <dt><code>onOpen(controller)</code> and <code>onClose(reason)</code></dt>
+                <dd>Run once per native opening and closing. A close reason is <code>dismiss</code>, <code>accept</code>, <code>reject</code>, <code>save</code>, <code>reset</code>, <code>sync</code>, <code>expire</code> or <code>destroy</code>. Call <code>close()</code> to discard a draft.</dd>
+                <dt><code>onAccept</code>, <code>onReject</code>, <code>onSave</code> and <code>onReset</code></dt>
+                <dd>For an explicit action, <code>onChange</code> runs first, followed by the matching hook and then <code>onClose</code> if a dialog was open. The first three receive <code>(choices, persisted)</code>. Reset has no arguments. Restores and updates from other tabs only report state changes and any resulting close.</dd>
+                <dt><code>onLanguageChange(language)</code></dt>
+                <dd>Runs when the effective language changes. A language change alone never writes consent or invokes <code>onChange</code>.</dd>
+                <dt><code>onFallback(reason, controller, error?)</code></dt>
+                <dd>Handles <code>language</code> when a requested language has no match, <code>dialog</code> when native presentation is unavailable, or <code>ssr</code> during server rendering. Server instances report <code>null</code> and stay inactive. Initialize a new instance on the client.</dd>
+                <dd><code>tom-select</code> reports a failed language field enhancement. The labelled native selector still changes the language and keeps pending choices intact.</dd>
+                <dd><code>storage-read</code>, <code>storage-write</code> and <code>storage-remove</code> report storage problems. A failed write keeps the decision in memory. A failed removal may leave an older record in persistent storage. The optional error argument contains the original exception.</dd>
+              </dl>
+              <p>For your own settings view, use <code>autoOpen: false</code> and call <code>acceptAll()</code>, <code>rejectAll()</code> or <code>save(choices)</code> only from explicit actions. Pass one boolean for every configured ID. The exported types <code>CookieCloseReason</code> and <code>CookieFallbackReason</code> describe the callback arguments.</p>
+            </section>
+
+            <section id="options" class="section scrollspy">
+              <h3 class="header">Options and storage</h3>
+              <dl>
+                <dt><code>categories</code> · required</dt>
+                <dd>One or more optional purposes with a unique, stable <code>id</code>, a <code>label</code> and a <code>description</code>. The built-in essential row is always on. Its ID <code>essential</code> is reserved. Only initialize the popup if you have optional purposes to offer.</dd>
+                <dt><code>autoOpen</code> · default <code>true</code></dt>
+                <dd>Show the dialog on initialization when no valid decision exists. Set it to <code>false</code> to use a manual trigger as in this demo.</dd>
+                <dt><code>storage</code> · default <code>window.localStorage</code></dt>
+                <dd>Pass a synchronous <code>CookieConsentStorage</code> adapter implementing <code>getItem(key)</code>, <code>setItem(key, value)</code> and <code>removeItem(key)</code>. Store the serialized string unchanged and return <code>null</code> for a missing key. Use <code>storage: null</code> for memory only. Only the default store listens for changes from other tabs.</dd>
+                <dt><code>storageKey</code> · default <code>kmaterialize.cookie-consent</code></dt>
+                <dd>Each site or application sharing an origin should choose its own key. The demo uses <code>kmaterialize.docs.cookie-demo</code>.</dd>
+                <dt><code>maxAgeDays</code> · default <code>180</code></dt>
+                <dd>Accept, reject and custom decisions have the same lifetime. Reloading does not renew them. Expired decisions are discarded when checked. If storage is unavailable, the current instance remembers the choice in memory.</dd>
+                <dt><code>version</code> · default <code>'1'</code></dt>
+                <dd>Change this string when a purpose or provider changes. A different set of category IDs also invalidates a previous choice.</dd>
+                <dt><code>onChange(choices, persisted)</code></dt>
+                <dd>Receives a read-only map of optional IDs to booleans, or <code>null</code>. The second argument is true when the current decision is backed by the configured store. The stored record contains the choices, version, save time and expiry time.</dd>
+                <dt><code>policyUrl</code> and <code>labels</code></dt>
+                <dd>Link to a relative or absolute HTTP(S) policy page in a separate tab. The available text keys are <code>title</code>, <code>description</code>, <code>policy</code>, <code>essential</code>, <code>alwaysOn</code>, <code>reject</code>, <code>accept</code>, <code>save</code>, <code>close</code> and <code>language</code>.</dd>
+              </dl>
+            </section>
+
+            <section id="methods" class="section scrollspy">
+              <h3 class="header">Review and reset</h3>
+              <dl>
+                <dt><code>cookies.preferences</code></dt>
+                <dd>Read the current decision. Edits stay private until the visitor confirms them.</dd>
+                <dt><code>cookies.open()</code></dt>
+                <dd>Reopen with the confirmed values. Escape and the close button discard edits without recording a decision.</dd>
+                <dt><code>cookies.reset()</code></dt>
+                <dd>Clear just this key and notify the application with <code>null</code>. Call <code>open()</code> to ask again immediately.</dd>
+                <dt><code>cookies.destroy()</code></dt>
+                <dd>Remove the dialog, timer and listener while keeping the decision. Reinitializing with the same key replaces the previous instance. In a single-page app, keep one controller for the lifetime of the app.</dd>
+              </dl>
+            </section>
+          </div>
+          <div class="hide-on-small-only m3 xl3">
+            <div class="toc-wrapper">
+              <div style="height: 1px">
+                <ul class="section table-of-contents">
+                  <li><a href="#demo">Try the popup</a></li>
+                  <li><a href="#setup">Setup</a></li>
+                  <li><a href="#services">Services</a></li>
+                  <li><a href="#languages">Languages</a></li>
+                  <li><a href="#frameworks">Frameworks</a></li>
+                  <li><a href="#options">Storage</a></li>
+                  <li><a href="#methods">Methods</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    {{> footer }}
+    <script type="module" src="/main.ts"></script>
+    <script type="module" src="/cookie-consent-demo.ts"></script>
+  </body>
+</html>

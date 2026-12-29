@@ -8,7 +8,16 @@
 /**
  * Dependances
  */
-import { ImageViewer, Materialbox } from "kmaterialize";
+import { IframePreview, ImageViewer, Materialbox } from "kmaterialize";
+
+// Use the library toolbar for the local email example
+const preview = IframePreview.init(document.querySelector<HTMLElement>("#message-preview")!);
+
+// Restore the original template before replacing this module
+if (import.meta.hot) {
+  // Release the frame and toolbar listeners
+  import.meta.hot.dispose(() => preview.destroy());
+}
 
 // Use the instance initialized by the shared documentation entry point
 document.querySelector("#open-materialbox").addEventListener("click", () => {

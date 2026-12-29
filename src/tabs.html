@@ -238,6 +238,39 @@
 &lt;div id="test-swipe-3" class="green"&gt;Test 3&lt;/div&gt;</code></pre></div>
             </div>
 
+            {{!-- Let the shared Tabs initializer handle both pinned edges. --}}
+            <div id="frozen-tabs" class="scrollspy section">
+              <h3 class="header">Frozen tabs</h3>
+              <p>Scroll the months with a mouse wheel or trackpad. Plan and Total stay within reach at either edge. Use <kbd>Tab</kbd> to move through the links.</p>
+              <ul class="tabs z-depth-1" aria-label="Monthly plan" style="max-width: 32rem">
+                <li class="tab tab-freeze-left"><a href="#month-plan">Plan</a></li>
+                <li class="tab"><a href="#month-jan" class="active">January</a></li>
+                <li class="tab"><a href="#month-feb">February</a></li>
+                <li class="tab"><a href="#month-mar">March</a></li>
+                <li class="tab"><a href="#month-apr">April</a></li>
+                <li class="tab"><a href="#month-may">May</a></li>
+                <li class="tab"><a href="#month-jun">June</a></li>
+                <li class="tab tab-freeze-right"><a href="#month-total">Total</a></li>
+              </ul>
+              <p class="center-align" id="month-plan">Planned studio days for the first half of the year</p>
+              <p class="center-align" id="month-jan">January, 12 days</p>
+              <p class="center-align" id="month-feb">February, 10 days</p>
+              <p class="center-align" id="month-mar">March, 15 days</p>
+              <p class="center-align" id="month-apr">April, 8 days</p>
+              <p class="center-align" id="month-may">May, 10 days</p>
+              <p class="center-align" id="month-jun">June, 5 days</p>
+              <p class="center-align" id="month-total">60 studio days in total</p>
+              <p>Add <code>tab-freeze-left</code> to the first tab or <code>tab-freeze-right</code> to the last. You can use either class on its own. Initialize the strip with the usual <code>Tabs.init()</code> call.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;ul class="tabs" aria-label="Monthly plan"&gt;
+  &lt;li class="tab tab-freeze-left"&gt;&lt;a href="#plan"&gt;Plan&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="tab"&gt;&lt;a href="#jan"&gt;January&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="tab tab-freeze-right"&gt;&lt;a href="#total"&gt;Total&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p id="plan"&gt;Studio days&lt;/p&gt;
+&lt;p id="jan"&gt;12 days&lt;/p&gt;
+&lt;p id="total"&gt;12 days in total&lt;/p&gt;</code></pre></div>
+            </div>
+
             <div id="fixed-width" class="scrollspy section">
               <h3 class="header">Fixed Width Tabs</h3>
               <p>
@@ -392,6 +425,7 @@ setTabPosition('bottom'); // Or 'top'.</code></pre></div>
                   <li><a href="#preselecting">Preselecting</a></li>
                   <li><a href="#external">External Links</a></li>
                   <li><a href="#swipeable">Swipeable Tabs</a></li>
+                  <li><a href="#frozen-tabs">Frozen tabs</a></li>
                   <li><a href="#fixed-width">Fixed Width Tabs</a></li>
                   <li><a href="#fill-container">Fill a Container</a></li>
                 </ul>

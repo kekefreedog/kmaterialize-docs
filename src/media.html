@@ -329,6 +329,38 @@ await ImageViewer.open(&#123;
 &#125;);</code></pre></div>
             </section>
 
+            {{!-- Use the same HTML fragment for the preview and its three built-in actions. --}}
+            <section id="iframe-preview" class="scrollspy section">
+              <h3 class="header">HTML preview</h3>
+              <p>Use <code>IframePreview</code> for a local document such as an email. Copy the message, open it in a new tab or download it as an HTML file. The toolbar stays out of the document.</p>
+              <div id="message-preview" class="iframe-preview" data-title="Email preview" data-filename="studio.html" style="--iframe-preview-height: 11rem">
+                <template>
+                  <div style="font: 15px/1.5 Arial, sans-serif; padding: 8px">
+                    Hello,<br><br>
+                    The studio is booked for <strong>Thursday</strong> from <mark>10 am to noon</mark>.<br><br>
+                    See you there!
+                  </div>
+                </template>
+              </div>
+              <p>Place trusted HTML in a <code>template</code> and call <code>M.AutoInit()</code>. Escape dynamic values before inserting them. The preview blocks scripts and remote images. Enable <code>allowDataImages</code> for embedded images.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-html">&lt;div class="iframe-preview" data-title="Email preview" data-filename="studio.html"&gt;
+  &lt;template&gt;The studio is booked for &lt;strong&gt;Thursday&lt;/strong&gt;.&lt;/template&gt;
+&lt;/div&gt;</code></pre></div>
+              <p>For custom controls, add <code>no-autoinit</code> to the host and pass <code>buttons</code> to <code>IframePreview.init()</code>. The array sets their order. Use <code>[]</code> to hide all actions.</p>
+              <div class="code-card docs-code no-autoinit"><pre><code class="language-javascript">import &#123; IframePreview &#125; from 'kmaterialize';
+
+// Add a focus action after the built-in controls
+IframePreview.init(document.querySelector('.iframe-preview'), &#123;
+  buttons: ['copy', 'open', 'download', &#123;
+    id: 'focus',
+    label: 'Focus document',
+    icon: 'center_focus_strong',
+    onClick: (&#123; frame &#125;) =&gt; frame.focus()
+  &#125;]
+&#125;);</code></pre></div>
+              <p>Copy includes both HTML and plain text where supported. See <a href="text-inputs.html#copy-button">Copy button</a> for text-only output.</p>
+            </section>
+
             <!--  Slider Section  -->
             <div id="slider" class="scrollspy section">
               <h3 class="header">Slider</h3>
@@ -578,6 +610,7 @@ await ImageViewer.open(&#123;
                   <li><a href="#navigation">Navigation</a></li>
                   <li><a href="#sources">Files and loaders</a></li>
                   <li><a href="#options">Options and actions</a></li>
+                  <li><a href="#iframe-preview">HTML preview</a></li>
                   <li><a href="#slider">Slider</a></li>
                 </ul>
               </div>
